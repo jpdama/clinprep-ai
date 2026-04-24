@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
+import { assistantProfile } from "@/lib/assistant-profile";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VenturePilot AI",
-  description:
-    "A strategy copilot for student founders and small-business owners who need help validating ideas, planning launches, and sharpening business decisions.",
+  title: assistantProfile.assistantName,
+  description: assistantProfile.tagline,
 };
 
 export default function RootLayout({

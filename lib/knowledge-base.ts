@@ -8,67 +8,67 @@ export type KnowledgeChunk = {
 
 export const knowledgeBase: KnowledgeChunk[] = [
   {
-    id: "kb-lean-canvas",
-    title: "Lean Canvas Foundations",
-    section: "Idea validation",
-    tags: ["lean canvas", "problem", "solution", "startup", "validation"],
+    id: "kb-week-planning",
+    title: "Weekly Planning System",
+    section: "Productivity",
+    tags: ["planning", "weekly plan", "priorities", "calendar", "time management"],
     content:
-      "A strong early-stage business concept is built around a clear customer problem, a specific target segment, a compelling value proposition, and a realistic unfair advantage. Founders should avoid writing for 'everyone' and instead define the first narrow segment with the most urgent pain. The first version of a business model should stay lightweight: problem, current alternatives, solution, channels, revenue, costs, key metrics, and unfair advantage. The purpose of the canvas is not perfection. It is to expose assumptions that need validation through interviews, landing pages, pilots, and real buyer behavior.",
+      "A strong weekly plan starts by separating fixed commitments from discretionary work. The best sequence is to list deadlines, rank priorities, estimate effort, and then assign realistic blocks on the calendar. Important work should be broken into the next visible actions rather than vague goals. A useful weekly plan includes top outcomes for the week, the critical tasks that support them, and a fallback rule for what gets cut if time becomes constrained.",
   },
   {
-    id: "kb-customer-discovery",
-    title: "Customer Discovery Interviews",
-    section: "Research",
-    tags: ["customer discovery", "interviews", "pain points", "research"],
+    id: "kb-decision-framework",
+    title: "Decision-Making Framework",
+    section: "Structured thinking",
+    tags: ["decision", "tradeoffs", "options", "criteria", "analysis"],
     content:
-      "Customer discovery should focus on understanding existing behavior before pitching a solution. Good questions ask what the customer is already doing, how often the problem appears, what it costs when it happens, and who makes the buying decision. Early interviews should look for repeated language, repeated workflow failures, and signs of urgency. A useful output is a ranked list of jobs-to-be-done, pain points, workarounds, and proof that the problem is expensive or frustrating enough to justify change.",
+      "A good decision process starts by naming the real choice, the alternatives, and the decision criteria. Criteria often include impact, urgency, cost, effort, downside risk, and reversibility. When uncertainty is high, the goal is not perfect confidence but a defensible next move. Helpful outputs include a recommendation, the strongest reasons for and against it, what assumptions are driving the choice, and what evidence would change the recommendation.",
   },
   {
-    id: "kb-pricing",
-    title: "Pricing Model Selection",
-    section: "Monetization",
-    tags: ["pricing", "subscription", "value-based pricing", "unit economics"],
+    id: "kb-writing",
+    title: "Professional Writing Patterns",
+    section: "Communication",
+    tags: ["writing", "email", "message", "draft", "communication"],
     content:
-      "Pricing strategy should match how customers experience value. Subscription pricing works when value is ongoing and repeatable. Usage-based pricing fits when value scales with consumption. Tiered pricing is useful when buyers have different sophistication levels or team sizes. Early-stage teams should test price sensitivity with anchored ranges, paid pilots, and willingness-to-pay conversations. A low price can reduce friction, but it can also signal weak value and make customer acquisition economics harder to sustain.",
+      "Strong professional writing is clear about purpose, audience, and requested action. The best drafts lead with context, then explain the key point, then make the ask or recommendation explicit. Most weak messages are too long, too indirect, or bury the actual request. Good outputs should be concise, easy to scan, and written in a tone that matches the situation: professional, confident, and respectful.",
   },
   {
-    id: "kb-gtm",
-    title: "Go-To-Market Planning",
-    section: "Launch",
-    tags: ["go to market", "channels", "positioning", "launch"],
+    id: "kb-research",
+    title: "Research Synthesis",
+    section: "Analysis",
+    tags: ["research", "summary", "synthesis", "compare", "evidence"],
     content:
-      "A go-to-market plan connects a target segment, message, channel, offer, and conversion path. The most common failure is trying too many channels before one has traction. Teams should choose a single primary acquisition motion first, such as founder-led outreach, campus partnerships, SEO, paid social, or local referrals. A good GTM plan names one ideal customer profile, one core promise, one main acquisition channel, and one measurable funnel from awareness to activation.",
+      "Useful research does not stop at collecting sources. It organizes them into claims, evidence, disagreements, and implications. A strong synthesis explains what matters, what is uncertain, what patterns repeat, and what the user should do with the information. When time is short, the best format is often a ranked list of takeaways, followed by the supporting evidence and any limitations.",
   },
   {
-    id: "kb-competition",
-    title: "Competitive Positioning",
-    section: "Strategy",
-    tags: ["competition", "positioning", "differentiation", "alternatives"],
+    id: "kb-school-work",
+    title: "Coursework and Project Support",
+    section: "Academic execution",
+    tags: ["school", "class", "assignment", "project", "coursework"],
     content:
-      "Competitive analysis should compare alternatives from the customer's point of view, not just list other companies. A startup competes against direct products, indirect substitutes, spreadsheets, agencies, consultants, and the option to do nothing. Good positioning explains why a specific buyer should switch, why now matters, and what tradeoff makes the product uniquely credible. Differentiation is strongest when it is tied to speed, specialization, measurable outcomes, lower complexity, or better fit for an underserved segment.",
+      "Academic work improves when large assignments are decomposed into stages: understand the rubric, define the required deliverables, gather material, draft the structure, and then refine. A good assistant should help clarify the professor's objective, identify what is explicitly required, and turn the assignment into a short execution plan. The most useful outputs are outlines, draft sections, summaries, and checklists tied directly to the prompt.",
   },
   {
-    id: "kb-unit-economics",
-    title: "Unit Economics Basics",
-    section: "Finance",
-    tags: ["cac", "ltv", "margin", "unit economics", "finance"],
-    content:
-      "Unit economics explain whether growth creates value or destroys it. Teams should estimate customer acquisition cost, contribution margin, gross margin, payback period, and retention. Even rough numbers improve decisions because they force assumptions into the open. If acquisition costs are high, retention is weak, or gross margins are thin, the business model may need higher pricing, cheaper channels, stronger onboarding, or a different segment. Early estimates can be directional, but they should still tie to a plausible operating model.",
-  },
-  {
-    id: "kb-pitch",
-    title: "Pitch Narrative Structure",
-    section: "Fundraising and persuasion",
-    tags: ["pitch", "storytelling", "investor", "presentation"],
-    content:
-      "Strong pitches move in a disciplined order: problem, customer, solution, proof, market, business model, go-to-market, competition, team, and ask. The best narrative does not dump information. It creates momentum by showing that the pain is real, the segment is clear, the product is credible, and the team understands the path to traction. Founders should support claims with evidence like interview patterns, pilots, waitlists, revenue, partnerships, or behavioral signals from users.",
-  },
-  {
-    id: "kb-operations",
-    title: "Small-Business Operations Checklist",
+    id: "kb-execution",
+    title: "Task Execution and Next Steps",
     section: "Execution",
-    tags: ["operations", "small business", "process", "cash flow"],
+    tags: ["task", "checklist", "next steps", "execution", "prioritization"],
     content:
-      "For local and service businesses, execution quality matters as much as strategy. Owners need a repeatable service workflow, clear scheduling and fulfillment steps, a simple cash collection process, a follow-up loop for repeat business, and basic reporting on revenue, costs, and capacity. Many small businesses fail from inconsistent execution and poor cash timing rather than weak demand. A practical plan should include service delivery steps, staffing assumptions, quality controls, and a weekly cash review.",
+      "When someone feels stuck, the right move is usually to reduce ambiguity. Convert the task into a sequence of visible actions with owners, deadlines, and dependencies. The first next step should be small enough to start immediately but meaningful enough to create progress. If a plan is too vague to execute, it is not really a plan yet.",
+  },
+  {
+    id: "kb-business",
+    title: "Business and Career Thinking",
+    section: "Professional strategy",
+    tags: ["business", "career", "professional", "strategy", "opportunities"],
+    content:
+      "Good professional decisions balance immediate opportunities with longer-term positioning. Strong analysis considers skills being built, relationships being strengthened, visibility created, and optionality gained. The best recommendations do not just answer what sounds good today. They also consider what compounds over time.",
+  },
+  {
+    id: "kb-meetings",
+    title: "Meeting and Conversation Prep",
+    section: "Preparation",
+    tags: ["meeting", "conversation", "prep", "agenda", "questions"],
+    content:
+      "Strong meeting preparation starts by defining the goal, the key questions, and the desired outcome before the conversation happens. Useful prep materials include a short agenda, the context the other person needs, likely objections, and the decisions that need to be made. After the meeting, the highest-value move is a clean summary with action items, owners, and deadlines.",
   },
 ];

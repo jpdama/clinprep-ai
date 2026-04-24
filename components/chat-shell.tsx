@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 
+import { assistantProfile } from "@/lib/assistant-profile";
 import type { AssistantReference, ChatMessage } from "@/lib/chat";
 
 type AssistantTurn = {
@@ -14,8 +15,7 @@ type ChatShellProps = {
   initialPrompts: string[];
 };
 
-const starterMessage =
-  "Ask for help with a business idea, pricing choice, customer discovery plan, launch checklist, or pitch structure. VenturePilot will use its startup knowledge base first and pull in live web sources when the question needs current context.";
+const starterMessage = `${assistantProfile.assistantName} is set up as ${assistantProfile.ownerName}'s personal assistant. Ask it to plan, research, draft, organize, or break down a task. It will use the knowledge base first and pull in live web sources when current context matters.`;
 
 export function ChatShell({ initialPrompts }: ChatShellProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -117,13 +117,11 @@ export function ChatShell({ initialPrompts }: ChatShellProps) {
   }
 
   return (
-    <section className="chat-card" aria-label="Chat with VenturePilot AI">
+    <section className="chat-card" aria-label={`Chat with ${assistantProfile.assistantName}`}>
       <div className="chat-header">
         <div>
-          <h2 className="chat-title">Chat with VenturePilot</h2>
-          <p className="chat-subtitle">
-            Business planning, validation, pricing, and launch strategy.
-          </p>
+          <h2 className="chat-title">Chat with {assistantProfile.assistantName}</h2>
+          <p className="chat-subtitle">{assistantProfile.tagline}</p>
         </div>
         <button className="ghost-button" onClick={handleReset} type="button">
           New chat
@@ -152,7 +150,7 @@ export function ChatShell({ initialPrompts }: ChatShellProps) {
         {renderedMessages.map((message) => (
           <article className={`message ${message.role}`} key={message.id}>
             <span className="message-role">
-              {message.role === "assistant" ? "VenturePilot" : "You"}
+              {message.role === "assistant" ? assistantProfile.assistantName : "You"}
             </span>
             <div className="message-card">{message.content}</div>
             {message.role === "assistant" && message.references.length > 0 ? (
@@ -186,8 +184,8 @@ export function ChatShell({ initialPrompts }: ChatShellProps) {
 
         {isLoading ? (
           <article className="message assistant">
-            <span className="message-role">VenturePilot</span>
-            <div className="message-card">Thinking through the business problem...</div>
+            <span className="message-role">{assistantProfile.assistantName}</span>
+            <div className="message-card">Thinking through the request...</div>
           </article>
         ) : null}
       </div>
@@ -204,12 +202,12 @@ export function ChatShell({ initialPrompts }: ChatShellProps) {
           <textarea
             className="composer-textarea"
             onChange={(event) => setDraft(event.target.value)}
-            placeholder="Ask VenturePilot to validate an idea, compare competitors, build a lean plan, or shape a pitch."
+            placeholder={`Ask ${assistantProfile.assistantName} to plan, research, draft, organize, or think through a decision.`}
             value={draft}
           />
           <div className="composer-row">
             <span className="composer-hint">
-              Prompt it with specifics: audience, product, price point, timeline, and goal.
+              Best results come from specifics: context, constraints, deadline, and what output you want.
             </span>
             <button className="solid-button" disabled={isLoading || !draft.trim()} type="submit">
               {isLoading ? "Working..." : "Send"}

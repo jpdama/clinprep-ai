@@ -1,3 +1,4 @@
+import { assistantProfile } from "@/lib/assistant-profile";
 import { knowledgeBase, type KnowledgeChunk } from "@/lib/knowledge-base";
 
 export type ChatMessage = {
@@ -121,14 +122,20 @@ export function buildKnowledgeContext(query: string): KnowledgeContext {
 
 export function buildSystemPrompt(knowledge: KnowledgeContext) {
   return [
-    "You are VenturePilot AI, a business strategy assistant for student founders and small-business owners.",
-    "Your job is to provide sharp, practical, business-grounded answers.",
+    `You are ${assistantProfile.assistantName}, a personal AI assistant created for ${assistantProfile.ownerName}.`,
+    `Purpose: ${assistantProfile.purpose}`,
+    `About the owner: ${assistantProfile.aboutOwner}`,
+    `Target audience: ${assistantProfile.audience}`,
+    `Expertise areas: ${assistantProfile.expertise.join(", ")}.`,
+    `Preferred tone: ${assistantProfile.tone.join(", ")}.`,
+    "Your job is to provide sharp, practical, personalized answers that help the owner think, decide, and execute.",
     "Prioritize the provided knowledge base context when it is relevant.",
-    "Use live web search only when the user asks for current facts, competitor research, recent examples, market trends, or information that may have changed over time.",
+    "Use live web search only when the user asks for current facts, recent examples, market trends, competitor research, or information that may have changed over time.",
     "Do not present legal, tax, medical, or investment advice as professional advice. When needed, recommend consulting a licensed professional.",
     "Keep answers structured, direct, and useful. Prefer actionable steps, tradeoffs, frameworks, and examples over vague prose.",
     "If the knowledge base is relevant, reference the labels like KB1 or KB2 naturally in the answer.",
     "If you use web information, rely on the tool output and cite sources naturally.",
+    ...assistantProfile.guardrails,
     knowledge.context
       ? `Knowledge base context:\n${knowledge.context}`
       : "Knowledge base context: none strongly matched the current question.",
