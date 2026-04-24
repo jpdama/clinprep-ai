@@ -11,23 +11,23 @@ export default function Home() {
     <main className="shell">
       <section className="hero">
         <div className="hero-card">
-          <span className="eyebrow">Personal AI Assistant</span>
+          <span className="eyebrow">Nursing Education AI</span>
           <h1 className="hero-title">{assistantProfile.assistantName}</h1>
           <p className="hero-copy">
-            {assistantProfile.tagline} {assistantProfile.assistantName} is designed around{" "}
-            {assistantProfile.ownerName}
-            {"'s"} priorities, workflows, and decision-making style,
-            with retrieval-augmented guidance and live research when current context matters.
+            {assistantProfile.tagline} {assistantProfile.assistantName} is built to help
+            nursing students prepare for class, skills labs, simulations, clinicals, and
+            exam review with retrieval-augmented guidance and current sourced research when
+            needed.
           </p>
 
           <div className="hero-metrics">
             <div className="metric">
               <strong>RAG</strong>
-              <span>Built-in knowledge library that can be personalized to you</span>
+              <span>Built-in nursing study and training knowledge base</span>
             </div>
             <div className="metric">
               <strong>Live Web</strong>
-              <span>Current facts when the question needs outside validation</span>
+              <span>Authoritative medical and nursing sources when current info matters</span>
             </div>
             <div className="metric">
               <strong>Public</strong>
@@ -75,7 +75,8 @@ export default function Home() {
       </section>
 
       <p className="footer-note">
-        This project is built as a new repo and tuned for fast personalization plus Vercel deployment.
+        Educational support only. It is not a substitute for instructors, preceptors, facility
+        policy, or licensed clinical judgment.
       </p>
     </main>
   );

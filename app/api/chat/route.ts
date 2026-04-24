@@ -17,6 +17,18 @@ const client = process.env.OPENAI_API_KEY
   : null;
 
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-4.1-mini";
+const MEDICAL_ALLOWED_DOMAINS = [
+  "cdc.gov",
+  "medlineplus.gov",
+  "nih.gov",
+  "ncbi.nlm.nih.gov",
+  "pubmed.ncbi.nlm.nih.gov",
+  "who.int",
+  "ncsbn.org",
+  "aacnnursing.org",
+  "nursingworld.org",
+  "ahrq.gov",
+];
 
 type ChatRequestBody = {
   messages?: ChatMessage[];
@@ -63,6 +75,9 @@ export async function POST(request: Request) {
       tools: [
         {
           type: "web_search",
+          filters: {
+            allowed_domains: MEDICAL_ALLOWED_DOMAINS,
+          },
           user_location: {
             type: "approximate",
             country: "US",

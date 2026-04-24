@@ -15,7 +15,7 @@ type ChatShellProps = {
   initialPrompts: string[];
 };
 
-const starterMessage = `${assistantProfile.assistantName} is set up as ${assistantProfile.ownerName}'s personal assistant. Ask it to plan, research, draft, organize, or break down a task. It will use the knowledge base first and pull in live web sources when current context matters.`;
+const starterMessage = `${assistantProfile.assistantName} is built for nursing students. Ask it to explain concepts, quiz you, build care-plan logic, practice SBAR, review prioritization, or walk through dosage-calculation setup. It uses the nursing knowledge base first and pulls in current authoritative sources when needed. Educational support only, not patient-specific clinical instruction.`;
 
 export function ChatShell({ initialPrompts }: ChatShellProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -202,12 +202,12 @@ export function ChatShell({ initialPrompts }: ChatShellProps) {
           <textarea
             className="composer-textarea"
             onChange={(event) => setDraft(event.target.value)}
-            placeholder={`Ask ${assistantProfile.assistantName} to plan, research, draft, organize, or think through a decision.`}
+            placeholder={`Ask ${assistantProfile.assistantName} to explain a nursing concept, review a practice scenario, or help you study.`}
             value={draft}
           />
           <div className="composer-row">
             <span className="composer-hint">
-              Best results come from specifics: context, constraints, deadline, and what output you want.
+              Best results come from specifics: topic, level, scenario, what confuses you, and the kind of output you want.
             </span>
             <button className="solid-button" disabled={isLoading || !draft.trim()} type="submit">
               {isLoading ? "Working..." : "Send"}

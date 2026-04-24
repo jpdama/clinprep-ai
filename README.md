@@ -1,6 +1,6 @@
-# JP Copilot
+# ClinPrep AI
 
-This project is now structured as a personal AI assistant template. The current working profile is `JP Copilot`, but the persona is driven by a single config file so it can be quickly rewritten around the actual owner.
+ClinPrep AI is a public-facing AI assistant for nursing students. It is designed for coursework, study review, skills-lab prep, simulation prep, clinical communication practice, and NCLEX-style concept review.
 
 It combines:
 
@@ -11,20 +11,20 @@ It combines:
 
 ## What it does
 
-The assistant can help users:
+ClinPrep AI can help users:
 
-- plan work
-- research topics
-- draft messages and documents
-- structure decisions
-- turn goals into checklists and next steps
+- understand nursing fundamentals and clinical reasoning
+- practice prioritization and safety logic
+- review isolation precautions, assessment logic, SBAR, and care plans
+- walk through dosage-calculation setup and verification habits
+- study with NCLEX-style rationale and concept review
 
 ## Stack
 
 - Next.js App Router
 - TypeScript
 - OpenAI Responses API
-- Local lightweight RAG over a curated business knowledge base
+- Local lightweight RAG over a curated nursing knowledge base
 
 ## Local setup
 
@@ -86,26 +86,17 @@ npm run sync:pinecone
 
 The app will automatically use Pinecone for RAG when those variables are present. If Pinecone is missing or empty, it falls back to the built-in local knowledge base.
 
-## Personalization
-
-Most persona edits can now be done in:
-
-- `lib/assistant-profile.ts`
-- `lib/knowledge-base.ts`
-- `docs/personalization-inputs.md`
-
 ## Project files
 
 - `app/page.tsx`: landing page and product framing
 - `components/chat-shell.tsx`: chat interface
 - `app/api/chat/route.ts`: backend chat endpoint
 - `lib/knowledge-base.ts`: knowledge library
-- `lib/assistant-profile.ts`: assistant persona and owner profile
+- `lib/assistant-profile.ts`: assistant persona and nursing-study configuration
 - `lib/chat.ts`: retrieval, prompt assembly, and citation extraction
 - `docs/one-page-summary.md`: assignment-ready summary
-- `docs/personalization-inputs.md`: the short intake to finish customization
 
 ## Notes
 
-- Web search uses OpenAI's built-in `web_search` tool. If the model uses web search, the UI surfaces source links.
-- The fastest way to customize the app is to send back the intake in `docs/personalization-inputs.md` and then update `lib/assistant-profile.ts`.
+- Web search uses OpenAI's built-in `web_search` tool and is restricted to authoritative medical and nursing domains.
+- The app is for educational support only and should not be used as a substitute for real patient-specific clinical decision-making.
