@@ -1,5 +1,8 @@
 # ClinPrep AI - One-Page Summary
 
+- Live app: https://clinprep-ai-murex.vercel.app/
+- Public GitHub repo: https://github.com/jpdama/clinprep-ai
+
 ## AI Expertise
 
 ClinPrep AI is a nursing education assistant focused on nursing fundamentals, clinical reasoning, prioritization, medication safety habits, communication frameworks like SBAR, dosage-calculation walkthroughs, care-plan logic, and NCLEX-style study support. It is designed to act like a nursing-study copilot rather than a generic chatbot. Its answers combine retrieval from a curated nursing knowledge base with live web research from authoritative health and nursing sources when current outside information is needed.

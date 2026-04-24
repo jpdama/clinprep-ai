@@ -2,6 +2,12 @@
 
 ClinPrep AI is a public-facing AI assistant for nursing students. It is designed for coursework, study review, skills-lab prep, simulation prep, clinical communication practice, and NCLEX-style concept review.
 
+## Live Links
+
+- Live app: https://clinprep-ai-murex.vercel.app/
+- Public GitHub repo: https://github.com/jpdama/clinprep-ai
+- One-page summary: docs/one-page-summary.md
+
 It combines:
 
 - a focused knowledge base for retrieval-augmented generation

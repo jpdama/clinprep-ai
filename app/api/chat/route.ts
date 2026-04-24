@@ -16,7 +16,7 @@ const client = process.env.OPENAI_API_KEY
   ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
   : null;
 
-const MODEL = process.env.OPENAI_MODEL ?? "gpt-4.1-mini";
+const MODEL = process.env.OPENAI_MODEL ?? "gpt-4.1";
 const MEDICAL_ALLOWED_DOMAINS = [
   "cdc.gov",
   "medlineplus.gov",
