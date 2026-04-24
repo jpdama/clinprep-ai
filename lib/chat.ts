@@ -1,5 +1,6 @@
 import { assistantProfile } from "@/lib/assistant-profile";
 import { knowledgeBase, type KnowledgeChunk } from "@/lib/knowledge-base";
+import { searchPineconeKnowledge } from "@/lib/pinecone";
 
 export type ChatMessage = {
   id: string;
@@ -13,7 +14,7 @@ export type AssistantReference = {
   url?: string;
 };
 
-type KnowledgeMatch = KnowledgeChunk & {
+export type KnowledgeMatch = KnowledgeChunk & {
   score: number;
   label: string;
 };
@@ -21,6 +22,7 @@ type KnowledgeMatch = KnowledgeChunk & {
 type KnowledgeContext = {
   context: string;
   matches: KnowledgeMatch[];
+  provider: "local" | "pinecone";
 };
 
 const averageChunkLength =
@@ -99,7 +101,21 @@ function scoreChunk(query: string, chunk: KnowledgeChunk) {
   return score;
 }
 
-export function buildKnowledgeContext(query: string): KnowledgeContext {
+function buildContextFromMatches(
+  matches: KnowledgeMatch[],
+  provider: KnowledgeContext["provider"],
+): KnowledgeContext {
+  const context = matches
+    .map(
+      (match) =>
+        `[${match.label}] ${match.title} (${match.section})\n${match.content}`,
+    )
+    .join("\n\n");
+
+  return { context, matches, provider };
+}
+
+function buildLocalKnowledgeContext(query: string): KnowledgeContext {
   const matches = knowledgeBase
     .map((chunk, index) => ({
       ...chunk,
@@ -110,14 +126,31 @@ export function buildKnowledgeContext(query: string): KnowledgeContext {
     .sort((left, right) => right.score - left.score)
     .slice(0, 3);
 
-  const context = matches
-    .map(
-      (match) =>
-        `[${match.label}] ${match.title} (${match.section})\n${match.content}`,
-    )
-    .join("\n\n");
+  return buildContextFromMatches(matches, "local");
+}
 
-  return { context, matches };
+export async function buildKnowledgeContext(query: string): Promise<KnowledgeContext> {
+  try {
+    const pineconeHits = await searchPineconeKnowledge(query);
+
+    if (pineconeHits.length > 0) {
+      const matches = pineconeHits.map((hit, index) => ({
+        id: hit.id,
+        title: hit.title,
+        section: hit.section,
+        content: hit.content,
+        tags: hit.tags,
+        label: `KB${index + 1}`,
+        score: hit.score,
+      }));
+
+      return buildContextFromMatches(matches, "pinecone");
+    }
+  } catch {
+    // If Pinecone is not configured, empty, or temporarily unavailable, fall back to local RAG.
+  }
+
+  return buildLocalKnowledgeContext(query);
 }
 
 export function buildSystemPrompt(knowledge: KnowledgeContext) {

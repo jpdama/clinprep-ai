@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "A user message is required." }, { status: 400 });
   }
 
-  const knowledge = buildKnowledgeContext(latestUserMessage.content);
+  const knowledge = await buildKnowledgeContext(latestUserMessage.content);
   const instructions = buildSystemPrompt(knowledge);
   const input = serializeConversation(messages);
 
@@ -79,6 +79,7 @@ export async function POST(request: Request) {
       answer,
       references,
       usedKnowledgeBase: knowledge.matches.length > 0,
+      knowledgeProvider: knowledge.provider,
     });
   } catch (error) {
     const message =

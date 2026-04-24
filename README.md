@@ -5,6 +5,7 @@ This project is now structured as a personal AI assistant template. The current 
 It combines:
 
 - a focused knowledge base for retrieval-augmented generation
+- optional Pinecone-backed vector retrieval aligned with the course tutorial
 - live web search through the OpenAI Responses API when a question needs current information
 - a web interface and backend chat route ready for Vercel deployment
 
@@ -59,9 +60,31 @@ npm run dev
 ```text
 OPENAI_API_KEY
 OPENAI_MODEL
+PINECONE_API_KEY
+PINECONE_INDEX_NAME
+PINECONE_INDEX_HOST
+PINECONE_NAMESPACE
+PINECONE_TEXT_FIELD
 ```
 
 5. Deploy.
+
+## Pinecone Setup
+
+If you want to follow the tutorial path, create a Pinecone index and then sync the assistant knowledge into it.
+
+1. Set the Pinecone variables in `.env.local`
+2. In Pinecone, create an integrated inference index such as the tutorial's `my-ai` index with `llama-text-embed-v2`
+3. Use `text` as the embedded text field unless you intentionally change `PINECONE_TEXT_FIELD`
+3. Run:
+
+```bash
+npm run sync:pinecone
+```
+
+4. Keep the same Pinecone variables in Vercel
+
+The app will automatically use Pinecone for RAG when those variables are present. If Pinecone is missing or empty, it falls back to the built-in local knowledge base.
 
 ## Personalization
 

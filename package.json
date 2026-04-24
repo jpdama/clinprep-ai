@@ -6,13 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "sync:pinecone": "tsx scripts/sync-pinecone.ts"
   },
   "dependencies": {
+    "@pinecone-database/pinecone": "^7.2.0",
     "next": "latest",
     "openai": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "tsx": "^4.21.0"
   },
   "devDependencies": {
     "@types/node": "latest",
